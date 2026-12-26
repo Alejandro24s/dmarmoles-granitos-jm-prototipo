@@ -1,101 +1,485 @@
-<section id="catalogo-precios" class="catalogo-wrap">
-  <div class="catalogo-head">
-    <h2>Catálogo y precios referenciales (COP)</h2>
-    <p>Valores orientativos del mercado colombiano para cotización inicial. Sujetos a medidas, piedra/granito, herrajes y visita técnica.</p>
-    <div class="catalogo-filtros">
-      <button type="button" data-cat="todos" class="activo">Todos</button>
-      <button type="button" data-cat="cocinas">Cocinas</button>
-      <button type="button" data-cat="piedra">Piedra</button>
-      <button type="button" data-cat="banos">Baños</button>
-      <button type="button" data-cat="carpinteria">Carpintería</button>
-    </div>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cocinas integrales D' Mármoles y Granitos JM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --azul: #143663;
+      --azul-oscuro: #0b1d36;
+      --rojo: #c81e1e;
+      --oro: #c59b5f;
+      --texto: #18202c;
+      --muted: #526071;
+      --fondo: #f8f9fb;
+      --blanco: #ffffff;
+      --borde: #e3e7ee;
+      --wa: #25d366;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--texto);
+      background: var(--fondo);
+      line-height: 1.55;
+    }
+
+    .topbar {
+      background: var(--azul-oscuro);
+      color: #dbe6f5;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    .topbar strong { color: var(--oro); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--borde);
+    }
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--azul);
+    }
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #f1f5f9;
+      padding: 4px;
+    }
+    .brand-fallback {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--azul);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-text strong {
+      font-family: "Playfair Display", serif;
+      font-size: 1rem;
+      color: var(--azul);
+    }
+    .brand-text span {
+      font-size: 0.78rem;
+      color: var(--rojo);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--texto);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    nav a:hover { color: var(--azul); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--azul); color: var(--blanco); }
+    .btn-accent { background: var(--rojo); color: var(--blanco); }
+    .btn-outline {
+      background: transparent;
+      color: var(--azul);
+      border: 1.5px solid var(--azul);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      color: var(--blanco);
+      background:
+        linear-gradient(105deg, rgba(11, 29, 54, 0.90) 0%, rgba(20, 54, 99, 0.72) 55%, rgba(11, 29, 54, 0.45) 100%),
+        url("./assets/cocina-isla.jpg") center / cover no-repeat;
+    }
+    .hero-inner {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 64px 20px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: end;
+    }
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.12;
+      margin: 0 0 14px;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      color: #e6eef8;
+      max-width: 600px;
+      font-size: 1.03rem;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: center;
+    }
+    .hero-metrics strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--oro);
+    }
+    .hero-metrics span { font-size: 0.8rem; color: #eef4fb; }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .sec-head h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      margin: 0;
+      color: var(--azul);
+    }
+    .sec-head p { margin: 6px 0 0; color: var(--muted); max-width: 680px; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--azul);
+      background: var(--blanco);
+      color: var(--azul);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--azul); color: var(--blanco); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .card-media {
+      position: relative;
+      height: 210px;
+      background: #eef2f6;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      background: rgba(11, 29, 54, 0.86);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-body h3 { margin: 0; font-size: 1.05rem; color: var(--azul); }
+    .price { font-weight: 700; color: var(--rojo); font-size: 0.98rem; }
+    .card-body p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-actions .btn { flex: 1; padding: 9px 12px; font-size: 0.84rem; }
+
+    .dual {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .dual-box {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-left: 5px solid var(--azul);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .dual-box.rojo { border-left-color: var(--rojo); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .step {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--azul);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .cotizador {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 14px 0 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .check-row input { width: auto; margin-top: 3px; }
+
+    footer {
+      background: var(--azul-oscuro);
+      color: #cbd5e1;
+      padding: 28px 20px 88px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 29, 54, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--blanco);
+      border-radius: 18px;
+      max-width: 640px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .modal img { width: 100%; height: 280px; object-fit: cover; display: block; }
+    .modal-body { padding: 20px; }
+    .modal-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .modal-close {
+      background: #eef2f6;
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--wa);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+      text-decoration: none;
+      z-index: 999;
+      transition: transform 0.15s ease;
+    }
+    .wa-float:hover { transform: translateY(-2px); }
+
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    Atención en <strong>Yumbo, Cali y Valle del Cauca</strong> · Piedra y carpintería con un solo responsable
   </div>
 
-  <div class="catalogo-grid" id="catalogoGrid"></div>
-</section>
+  <header>
+    <div class="nav-wrap">
+      <a href="#inicio" class="brand">
+        <img
+          src="./assets/logo.png"
+          alt="Logo Cocinas integrales D' Mármoles y Granitos JM"
+          class="brand-logo"
+          onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';"
+        />
+        <span id="logoFallback" class="brand-fallback" style="display:none;">JM</span>
+        <span class="brand-text">
+          <strong>D' Mármoles y Granitos JM</strong>
+          <span>Cocinas integrales y carpintería</span>
+        </span>
+      </a>
 
-<style>
-  .catalogo-wrap { max-width: 1120px; margin: 48px auto; padding: 0 16px; }
-  .catalogo-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
-  .catalogo-filtros button { padding: 8px 14px; border: 1px solid #143663; background: #fff; color: #143663; border-radius: 999px; cursor: pointer; font-weight: 600; }
-  .catalogo-filtros button.activo { background: #143663; color: #fff; }
-  .catalogo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-  .cat-card { border: 1px solid #e3e7ee; border-radius: 14px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
-  .cat-card img { width: 100%; height: 180px; object-fit: cover; background: #f3f5f8; }
-  .cat-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .cat-precio { font-weight: 700; color: #143663; font-size: 1.05rem; }
-  .cat-btn { margin-top: auto; padding: 10px 12px; border-radius: 8px; background: #143663; color: #fff; text-align: center; text-decoration: none; font-weight: 600; }
-</style>
+      <nav>
+        <a href="#catalogo">Catálogo y precios</a>
+        <a href="#alcance">Alcance</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#cotizar">Cotizar</a>
+      </nav>
+    </div>
+  </header>
 
-<script>
-  const CATALOGO = [
-    {
-      nombre: "Cocina integral con isla y barra",
-      cat: "cocinas",
-      precio: "$6.800.000 – $14.500.000 COP",
-      img: "./assets/cocina-isla.jpg",
-      desc: "Módulos superiores e inferiores + mesón en granito o cuarzo según metraje."
-    },
-    {
-      nombre: "Mesón en granito / mármol",
-      cat: "piedra",
-      precio: "$420.000 – $950.000 / m lineal",
-      img: "./assets/cocina-isla.jpg",
-      desc: "Corte a medida, acabado de borde y salpicadero básico."
-    },
-    {
-      nombre: "Baño con mesón en piedra y mueble",
-      cat: "banos",
-      precio: "$1.650.000 – $3.800.000 COP",
-      img: "./assets/bano-piedra.jpg",
-      desc: "Mesón en piedra natural o sintética con carpintería inferior."
-    },
-    {
-      nombre: "Puerta corrediza con cenefa",
-      cat: "carpinteria",
-      precio: "$950.000 – $2.200.000 COP",
-      img: "./assets/puerta-madera.jpg",
-      desc: "Diseño a medida con sistema corredizo e instalación."
-    },
-    {
-      nombre: "Centro de entretenimiento TV + LED",
-      cat: "carpinteria",
-      precio: "$1.800.000 – $3.900.000 COP",
-      img: "./assets/mueble-tv.jpg",
-      desc: "Panel decorativo, cajonería oculta e iluminación LED."
-    }
-  ];
+  <section id="inicio" class="hero" style="max-width:none; padding:0;">
+    <div class="hero-inner">
+      <div>
+        <h1>Mesones en mármol y piedra, cocinas integrales y carpintería a medida.</h1>
+        <p>
+          Fabricación e instalación con precisión para hogares y proyectos. Precios referenciales del mercado colombiano
+          orientados a cotización rápida por WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn btn-accent">Ver catálogo y precios</a>
+          <a href="#cotizar" class="btn btn-primary">Agendar visita técnica</a>
+        </div>
+      </div>
 
-  const grid = document.getElementById("catalogoGrid");
-  const botones = document.querySelectorAll(".catalogo-filtros button");
+      <div class="hero-card">
+        <div class="hero-metrics">
+          <div><strong>1</strong><span>Proveedor</span></div>
+          <div><strong>4</strong><span>Pasos claros</span></div>
+          <div><strong>COP</strong><span>Precios guía</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  function renderCatalogo(filtro = "todos") {
-    const items = filtro === "todos" ? CATALOGO : CATALOGO.filter(i => i.cat === filtro);
-    grid.innerHTML = items.map(item => {
-      const msg = encodeURIComponent(`Hola, quiero cotizar: ${item.nombre} (${item.precio}).`);
-      return `
-        <article class="cat-card">
-          <img src="${item.img}" alt="${item.nombre}" onerror="this.style.display='none'">
-          <div class="cat-body">
-            <strong>${item.nombre}</strong>
-            <div class="cat-precio">${item.precio}</div>
-            <p style="margin:0;font-size:.9rem;color:#4b5563;">${item.desc}</p>
-            <a class="cat-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/573228399493?text=${msg}">
-              Cotizar por WhatsApp
-            </a>
-          </div>
-        </article>
-      `;
-    }).join("");
-  }
-
-  botones.forEach(btn => {
-    btn.addEventListener("click", () => {
-      botones.forEach(b => b.classList.remove("activo"));
-      btn.classList.add("activo");
-      renderCatalogo(btn.dataset.cat);
-    });
-  });
-
-  renderCatalogo();
-</script>
+  <section id="catalogo">
+    <div class="sec-head">
+      <div>
+        <h2>Catálogo y precios referenciales (COP)</h2>
+        <p>
+          Valores orientativos del mercado colombiano (por proyecto o metro lineal). Sujetos a medidas exactas,
+          tipo de piedra/granito, herrajes y visita técnica.
+        </p>
+      </div>
+      <div class="filters" id="filterBar">
+        <button type="button" class="filter-btn active" data-cat="todos">Todos</button>
+        <button type="button" class="filter-btn" data-cat="cocinas">Cocinas</button>
+        <button type="button" class="filter-btn" data-cat="piedra">Piedra</button>
+        <button type="button" class="filter-btn" data-cat="banos">Baños</
