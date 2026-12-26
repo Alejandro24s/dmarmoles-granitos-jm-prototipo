@@ -31,6 +31,8 @@
       line-height: 1.55;
     }
 
+    section[id], .hero { scroll-margin-top: 96px; }
+
     .topbar {
       background: var(--azul-oscuro);
       color: #dbe6f5;
@@ -44,7 +46,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--borde);
     }
@@ -64,18 +66,20 @@
       gap: 12px;
       text-decoration: none;
       color: var(--azul);
+      flex-shrink: 0;
     }
     .brand-logo {
-      width: 46px;
-      height: 46px;
+      width: 58px;
+      height: 44px;
       object-fit: contain;
       border-radius: 10px;
       background: #f1f5f9;
       padding: 4px;
+      flex-shrink: 0;
     }
     .brand-fallback {
-      width: 46px;
-      height: 46px;
+      width: 58px;
+      height: 44px;
       border-radius: 10px;
       background: var(--azul);
       color: #fff;
@@ -85,11 +89,12 @@
       font-family: "Playfair Display", serif;
       font-weight: 700;
       font-size: 1.1rem;
+      flex-shrink: 0;
     }
     .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
     .brand-text strong { font-family: "Playfair Display", serif; font-size: 1rem; color: var(--azul); }
     .brand-text span {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--rojo);
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -97,7 +102,7 @@
     }
 
     nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    nav a { text-decoration: none; color: var(--texto); font-weight: 600; font-size: 0.92rem; }
+    nav a { text-decoration: none; color: var(--texto); font-weight: 600; font-size: 0.92rem; white-space: nowrap; }
     nav a:hover { color: var(--azul); }
 
     .btn {
@@ -163,11 +168,12 @@
     .sec-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: center;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
+    .sec-head > div:first-child { flex: 1 1 420px; }
     .sec-head h2 {
       font-family: "Playfair Display", serif;
       font-size: clamp(1.55rem, 2.8vw, 2.15rem);
@@ -176,7 +182,12 @@
     }
     .sec-head p { margin: 6px 0 0; color: var(--muted); max-width: 680px; }
 
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
     .filter-btn {
       padding: 8px 14px;
       border-radius: 999px;
@@ -186,13 +197,16 @@
       font-weight: 700;
       font-size: 0.86rem;
       cursor: pointer;
+      white-space: nowrap;
     }
     .filter-btn.activo { background: var(--azul); color: var(--blanco); }
 
-    .grid-catalogo {
+    #catalogGrid.grid-catalogo {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
+      visibility: visible;
+      opacity: 1;
     }
     .tarjeta-cat {
       background: var(--blanco);
@@ -379,4 +393,11 @@
         <button type="button" class="filter-btn" data-cat="cocinas">Cocinas</button>
         <button type="button" class="filter-btn" data-cat="piedra">Piedra</button>
         <button type="button" class="filter-btn" data-cat="banos">Baños</button>
-        <button type="button" class="filter-btn" data-cat="carpinteria
+        <button type="button" class="filter-btn" data-cat="carpinteria">Clósets y puertas</button>
+      </div>
+    </div>
+
+    <div class="grid-catalogo" id="catalogGrid">
+      <article class="tarjeta-cat" data-cat="cocinas" data-id="cocina-isla">
+        <img src="./assets/cocina-isla.jpg" alt="Cocina integral con isla y barra" onerror="this.style.display='none'">
+        <div class="cuerpo-cat">
