@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cocinas integrales D' Mármoles y Granitos JM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --azul: #143663;
+      --azul-oscuro: #0b1d36;
+      --rojo: #c81e1e;
+      --oro: #c59b5f;
+      --texto: #18202c;
+      --muted: #5a6577;
+      --fondo: #f4f5f7;
+      --blanco: #ffffff;
+      --borde: #e2e6ec;
+      --sombra: 0 14px 34px rgba(11, 29, 54, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--texto);
+      background: var(--fondo);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .topbar {
+      background: var(--azul-oscuro);
+      color: #dbe4f0;
+      font-size: 0.8rem;
+      padding: 7px 20px;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+    .topbar strong { color: #f3d5a5; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--borde);
+    }
+    .nav {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--azul); }
+    .brand-logo-wrap { display: inline-flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      height: 44px; width: auto; max-width: 190px;
+      object-fit: contain; border-radius: 6px;
+    }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--azul), var(--azul-oscuro));
+      color: #fff; display: grid; place-items: center;
+      font-family: 'Playfair Display', serif; font-size: 0.95rem; border: 1px solid var(--oro);
+    }
+    .brand-text span { color: var(--rojo); border-bottom: 2px solid var(--rojo); }
+    .links { display: flex; gap: 20px; font-size: 0.92rem; color: var(--muted); font-weight: 500; }
+    .links a:hover { color: var(--azul); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      cursor: pointer; border: none; transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--azul); color: #fff; }
+    .btn-accent { background: var(--rojo); color: #fff; box-shadow: 0 8px 20px rgba(200, 30, 30, 0.24); }
+    .btn-gold { background: linear-gradient(135deg, #d7b178, var(--oro)); color: var(--azul-oscuro); }
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.36); }
+
+    .hero { max-width: 1180px; margin: 26px auto 0; padding: 0 20px; }
+    .hero-card {
+      position: relative; overflow: hidden; border-radius: 22px;
+      background:
+        linear-gradient(110deg, rgba(9, 24, 44, 0.92) 0%, rgba(20, 54, 99, 0.78) 58%, rgba(11, 29, 54, 0.55) 100%),
+        url("./assets/cocina-isla.jpg") center / cover no-repeat;
+      color: #fff; padding: 54px 38px;
+      display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 28px; align-items: end;
+      box-shadow: var(--sombra);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; margin-bottom: 14px;
+    }
+    .hero-card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; margin-bottom: 14px;
+    }
+    .hero-card p { color: #e2e8f0; max-width: 56ch; font-size: 1rem; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+
+    .hero-panel {
+      background: rgba(11, 29, 54, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px; padding: 20px; display: grid; gap: 14px;
+    }
+    .kpi { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 10px; }
+    .kpi:last-child { border-bottom: none; padding-bottom: 0; }
+    .kpi strong { font-size: 1.2rem; color: #f5d8aa; }
+    .kpi span { font-size: 0.84rem; color: #dce5f2; text-align: right; }
+
+    section { max-width: 1180px; margin: 54px auto; padding: 0 20px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+    .sec-head .kicker { color: var(--rojo); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .sec-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.6vw, 2.1rem); color: var(--azul); }
+
+    .dual { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .dual-card {
+      background: #fff; border: 1px solid var(--borde); border-radius: 16px; padding: 24px;
+      border-top: 4px solid var(--azul); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .dual-card.stone { border-top-color: var(--oro); }
+    .dual-card h3 { font-size: 1.15rem; color: var(--azul); margin-bottom: 8px; }
+    .dual-card ul { padding-left: 18px; color: var(--muted); display: grid; gap: 6px; font-size: 0.92rem; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--borde);
+      background: #fff; font-size: 0.86rem; font-weight: 600; cursor: pointer; color: var(--muted);
+    }
+    .chip.active { background: var(--azul); color: #fff; border-color: var(--azul); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 20px; }
+    .card {
+      background: #fff; border: 1px solid var(--borde); border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+    .thumb {
+      height: 196px; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1b3b66, #325d94);
+      display: flex; align-items: flex-end; padding: 14px; color: #fff;
+    }
+    .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .thumb::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(9, 24, 44, 0.78), rgba(9, 24, 44, 0.08));
+    }
+    .thumb-label { position: relative; z-index: 2; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #f5d8aa; }
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-body h3 { font-size: 1.08rem; color: var(--texto); }
+    .card-body p { font-size: 0.9rem; color: var(--muted); flex: 1; }
+    .card-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 6px; }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 16px; }
+    .step { background: #fff; border: 1px solid var(--borde); border-radius: 16px; padding: 20px; }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 999px; background: var(--rojo); color: #fff;
+      font-weight: 700; display: grid; place-items: center; margin-bottom: 12px; font-size: 0.9rem;
+    }
+    .step strong { color: var(--azul); display: block; margin-bottom: 6px; font-size: 1rem; }
+    .step p { font-size: 0.89rem; color: var(--muted); }
+
+    .quote {
+      background: #fff; border: 1px solid var(--borde); border-radius: 20px; padding: 28px;
+      box-shadow: var(--sombra); display: grid; gap: 16px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 14px; }
+    label { display: grid; gap: 6px; font-size: 0.88rem; font-weight: 600; color: var(--azul); }
+    input, select, textarea {
+      padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; color: var(--texto);
+      background: #fafbfd;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(20, 54, 99, 0.2); border-color: var(--azul); }
+    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.84rem; color: var(--muted); font-weight: 400; }
+    .status { font-size: 0.92rem; font-weight: 600; color: var(--azul); min-height: 1.3em; }
+
+    dialog {
+      margin: auto; border: none; border-radius: 18px; padding: 0; max-width: 540px; width: calc(100% - 32px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28); overflow: hidden;
+    }
+    dialog::backdrop { background: rgba(9, 24, 44, 0.65); backdrop-filter: blur(3px); }
+    .modal-img { width: 100%; height: 250px; object-fit: cover; background: var(--azul-oscuro); }
+    .modal-body { padding: 22px; display: grid; gap: 12px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .modal-head h3 { font-family: 'Playfair Display', serif; color: var(--azul); font-size: 1.35rem; }
+    .close-btn { background: #eef2f7; border: none; width: 34px; height: 34px; border-radius: 999px; cursor: pointer; font-weight: 700; }
+
+    .wa-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 40;
+      background: #16a34a; color: #fff; padding: 12px 16px; border-radius: 999px;
+      font-weight: 700; font-size: 0.88rem; box-shadow: 0 12px 28px rgba(22, 163, 74, 0.35);
+    }
+
+    footer { margin-top: 64px; background: var(--azul-oscuro); color: #cbd5e1; padding: 32px 20px; text-align: center; font-size: 0.88rem; }
+
+    @media (max-width: 860px) {
+      .hero-card { grid-template-columns: 1fr; padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    Cobertura en <strong>Yumbo, Cali y Valle del Cauca</strong> · Mesones en mármol/piedra + Carpintería a medida
+  </div>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">
+        <div class="brand-logo-wrap">
+          <img
+            src="./assets/logo.png"
+            alt="Logo Cocinas integrales D' Mármoles y Granitos JM"
+            class="brand-logo"
+            onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='grid';"
+          />
+          <div id="brandFallback" class="brand-badge" style="display:none;">JM</div>
+        </div>
+        <div class="brand-text">D' Mármoles y <span>Granitos JM</span></div>
+      </a>
+      <nav class="links">
+        <a href="#alcance">Alcance</a>
+        <a href="#catalogo">Proyectos</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#cotizar">Cotizar</a>
+      </nav>
+      <a class="btn btn-accent" target="_blank" rel="noopener"
+         href="https://wa.me/573228399493?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20con%20D%27%20M%C3%A1rmoles%20y%20Granitos%20JM.">
+        WhatsApp directo
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-card">
+        <div>
+          <div class="eyebrow">Prototipo funcional · Diseño, piedra y carpintería</div>
+          <h1>Cocinas integrales, mesones en piedra y acabados a medida</h1>
+          <p>Integramos fabricación e instalación de mesones en mármol y piedra con carpintería arquitectónica para evitar desfases de obra y entregar con respaldo.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#cotizar">Cotizar mi proyecto</a>
+            <a class="btn btn-ghost" target="_blank" rel="noopener"
+               href="https://wa.me/573228399493?text=Hola%2C%20quiero%20agendar%20una%20visita%20t%C3%A9cnica.">
+              Agendar visita técnica
+            </a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Resumen de propuesta">
+          <div class="kpi"><strong>1 equipo</strong><span>Piedra y carpintería coordinadas</span></div>
+          <div class="kpi"><strong>4 pasos</strong><span>Medida, propuesta, taller y montaje</span></div>
+          <div class="kpi"><strong>Garantía</strong><span>Estructura, herrajes e instalación</span></div>
+        </aside>
+      </div>
+    </div>
+
+    <section id="alcance">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Propuesta integral</div>
+          <h2>Dos especialidades bajo un mismo alcance</h2>
+        </div>
+      </div>
+      <div class="dual">
+        <article class="dual-card stone">
+          <h3>Mesones en mármol, granito y piedra</h3>
+          <ul>
+            <li>Cubiertas para cocinas, islas y barras en cascada.</li>
+            <li>Mesones y lavamanos empotrados para baños.</li>
+            <li>Cortes, perforaciones y sellado perimetral limpio.</li>
+          </ul>
+        </article>
+        <article class="dual-card">
+          <h3>Carpintería arquitectónica a medida</h3>
+          <ul>
+            <li>Cocinas integrales con distribución funcional.</li>
+            <li>Clósets, vestiers y puertas (abatibles o corredizas).</li>
+            <li>Centros de entretenimiento con listones e iluminación LED.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Portafolio base</div>
+          <h2>Proyectos y categorías</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar proyectos">
+          <button class="chip active" data-filter="todos">Todos</button>
+          <button class="chip" data-filter="cocinas">Cocinas</button>
+          <button class="chip" data-filter="mesones">Mesones y baños</button>
+          <button class="chip" data-filter="carpinteria">Carpintería</button>
+        </div>
+      </div>
+
+      <div class="grid" id="cards">
+        <article class="card" data-cat="cocinas">
+          <div class="thumb">
+            <img src="./assets/cocina-isla.jpg" alt="Cocina integral con isla y mesón veteado" onerror="this.remove()" />
+            <span class="thumb-label">Cocinas integrales</span>
+          </div>
+          <div class="card-body">
+            <h3>Cocina integral con isla y barra en cascada</h3>
+            <p>Gabinetes blancos brillantes, mesón y salpicadero veteado tipo mármol/piedra y continuidad visual.</p>
+            <div class="card-actions">
+              <button class="btn btn-primary" data-modal="0">Ver ficha</button>
+              <a class="btn btn-accent" href="#cotizar" data-preset="Cocina integral con isla">Cotizar</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="mesones">
+          <div class="thumb">
+            <img src="./assets/bano-piedra.jpg" alt="Mesón en piedra crema y carpintería para baño" onerror="this.remove()" />
+            <span class="thumb-label">Mesones y baños</span>
+          </div>
+          <div class="card-body">
+            <h3>Mesón en piedra crema y carpintería de baño</h3>
+            <p>Cubierta crema con lavamanos empotrado, mueble inferior oscuro y gabinete superior.</p>
+            <div class="card-actions">
+              <button class="btn btn-primary" data-modal="1">Ver ficha</button>
+              <a class="btn btn-accent" href="#cotizar" data-preset="Mesón en piedra crema para baño">Cotizar</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="carpinteria">
+          <div class="thumb">
+            <img src="./assets/puerta-madera.jpg" alt="Puerta corrediza con cenefa a medida" onerror="this.remove()" />
+            <span class="thumb-label">Puertas y carpintería</span>
+          </div>
+          <div class="card-body">
+            <h3>Puerta corrediza con cenefa a medida</h3>
+            <p>Hoja y cabezal en madera veteada para ganar circulación sin invadir el paso.</p>
+            <div class="card-actions">
+              <button class="btn btn-primary" data-modal="2">Ver ficha</button>
+              <a class="btn btn-accent" href="#cotizar" data-preset="Puerta corrediza en madera">Cotizar</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="carpinteria">
+          <div class="thumb">
+            <img src="./assets/mueble-tv.jpg" alt="Centro de entretenimiento con listones y LED" onerror="this.remove()" />
+            <span class="thumb-label">Mobiliario a medida</span>
+          </div>
+          <div class="card-body">
+            <h3>Centro de entretenimiento con listones y LED</h3>
+            <p>Cajonera neutra, cubierta contrastada, panel de listones verticales e iluminación LED cálida.</p>
+            <div class="card-actions">
+              <button class="btn btn-primary" data-modal="3">Ver ficha</button>
+              <a class="btn btn-accent" href="#cotizar" data-preset="Centro de entretenimiento con LED">Cotizar</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="proceso">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Metodología</div>
+          <h2>Proceso de trabajo en 4 pasos</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <strong>Visita y medidas</strong>
+          <p>Rectificación en sitio (indicar si es gratuita o abonable al proyecto).</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <strong>Propuesta y cotización</strong>
+          <p>Alcance desglosado de piedra, tableros, herrajes y tiempos estimados.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <strong>Fabricación</strong>
+          <p>Corte de piedra y armado en taller bajo medidas reales.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <strong>Instalación y garantía</strong>
+          <p>Montaje, sellado perimetral, limpieza final y respaldo por escrito.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cotizar">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Respuesta directa</div>
+          <h2>Cotización rápida por WhatsApp</h2>
+        </div>
+      </div>
+      <form class="quote" id="quoteForm">
+        <div class="form-grid">
+          <label>Nombre completo
+            <input type="text" id="nombre" required placeholder="Ej. Laura Gómez" />
+          </label>
+          <label>Municipio o barrio
+            <input type="text" id="zona" required placeholder="Ej. Yumbo / Cali" />
+          </label>
+          <label>Línea de interés
+            <select id="linea">
+              <option value="Cocina integral con isla">Cocina integral</option>
+              <option value="Mesón en piedra crema para baño">Mesones en mármol/piedra (cocina o baño)</option>
+              <option value="Puerta corrediza en madera">Clósets, puertas y carpintería</option>
+              <option value="Combo piedra + carpintería">Combo completo</option>
+            </select>
+          </label>
+          <label>Tipo de obra
+            <select id="obra">
+              <option value="Obra nueva / gris">Obra nueva / gris</option>
+              <option value="Remodelación">Remodelación</option>
+            </select>
+          </label>
+        </div>
+        <label>Detalles, medidas o exclusiones a consultar
+          <textarea id="notas" rows="3" placeholder="Indica si necesitas diseño 3D, cambio de mesón, electrodomésticos o revisión de puntos..."></textarea>
+        </label>
+        <label class="consent">
+          <input type="checkbox" id="habeas" required />
+          <span>Acepto la Política de Tratamiento de Datos Personales (Habeas Data) para recibir mi cotización.</span>
+        </label>
+        <div class="hero-actions" style="margin-top:0;">
+          <button class="btn btn-accent" type="submit">Enviar cotización por WhatsApp</button>
+        </div>
+        <div class="status" id="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="projectModal">
+    <img class="modal-img" id="modalImg" src="" alt="" onerror="this.style.display='none'" />
+    <div class="modal-body">
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button class="close-btn" id="closeModal" aria-label="Cerrar">✕</button>
+      </div>
+      <p id="modalDesc" style="color:var(--muted); font-size:0.94rem;"></p>
+      <p id="modalMat" style="font-size:0.88rem; color:var(--azul); font-weight:600;"></p>
+      <div class="hero-actions" style="margin-top:4px;">
+        <a class="btn btn-accent" id="modalWa" target="_blank" rel="noopener">Cotizar este proyecto</a>
+      </div>
+    </div>
+  </dialog>
+
+  <a class="wa-float" target="_blank" rel="noopener"
+     href="https://wa.me/573228399493?text=Hola%2C%20quiero%20cotizar%20con%20D%27%20M%C3%A1rmoles%20y%20Granitos%20JM.">
+    WhatsApp · 322 839 9493
+  </a>
+
+  <footer>
+    Cocinas integrales D' Mármoles y Granitos JM · WhatsApp: 322 839 9493 · Prototipo académico funcional
+  </footer>
+
+  <script>
+    const proyectos = [
+      {
+        title: 'Cocina integral con isla y barra en cascada',
+        img: './assets/cocina-isla.jpg',
+        desc: 'Ideal para mostrar continuidad entre carpintería y piedra en un mismo espacio. Facilita la transición hacia zona social.',
+        mat: 'Materiales visibles (confirmar en obra): gabinetes blancos brillantes, mesón/salpicadero y columna veteada.',
+        preset: 'Cocina integral con isla'
+      },
+      {
+        title: 'Mesón en piedra crema y carpintería de baño',
+        img: './assets/bano-piedra.jpg',
+        desc: 'Enfoque en cortes limpios, sellado perimetral y aprovechamiento de espacios reducidos.',
+        mat: 'Materiales visibles (confirmar en obra): cubierta crema con lavamanos empotrado, mueble inferior oscuro y gabinete superior.',
+        preset: 'Mesón en piedra crema para baño'
+      },
+      {
+        title: 'Puerta corrediza con cenefa a medida',
+        img: './assets/puerta-madera.jpg',
+        desc: 'Solución práctica para ganar circulación sin invadir el paso en habitaciones o zonas de servicio.',
+        mat: 'Materiales visibles (confirmar en obra): hoja y cabezal superior en madera veteada.',
+        preset: 'Puerta corrediza en madera'
+      },
+      {
+        title: 'Centro de entretenimiento con listones y LED',
+        img: './assets/mueble-tv.jpg',
+        desc: 'Integra almacenamiento, contraste de superficies e iluminación cálida (recordar ocultar cables en la entrega final).',
+        mat: 'Materiales visibles (confirmar en obra): cajonera neutra, cubierta contrastada, listones verticales y LED cálido.',
+        preset: 'Centro de entretenimiento con LED'
+      }
+    ];
+
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const f = chip.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (f === 'todos' || card.dataset.cat === f) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const dialog = document.getElementById('projectModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalMat = document.getElementById('modalMat');
+    const modalWa = document.getElementById('modalWa');
+
+    document.querySelectorAll('[data-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = proyectos[Number(btn.dataset.modal)];
+        modalImg.style.display = 'block';
+        modalImg.src = p.img;
+        modalImg.alt = p.title;
+        modalTitle.textContent = p.title;
+        modalDesc.textContent = p.desc;
+        modalMat.textContent = p.mat;
+        const txt = `Hola, me interesa cotizar: ${p.title} con D' Mármoles y Granitos JM.`;
+        modalWa.href = `https://wa.me/573228399493?text=${encodeURIComponent(txt)}`;
+        dialog.showModal();
+      });
+    });
+    document.getElementById('closeModal').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    const lineaSelect = document.getElementById('linea');
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const preset = btn.dataset.preset;
+        const match = [...lineaSelect.options].find(o => o.value === preset);
+        if (match) lineaSelect.value = preset;
+      });
+    });
+
+    const form = document.getElementById('quoteForm');
+    const statusEl = document.getElementById('status');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const zona = document.getElementById('zona').value.trim();
+      const linea = lineaSelect.value;
+      const obra = document.getElementById('obra').value;
+      const notas = document.getElementById('notas').value.trim();
+
+      const msg = [
+        `Hola, soy ${nombre}. Quiero cotizar con D' Mármoles y Granitos JM.`,
+        `Zona: ${zona}`,
+        `Línea: ${linea}`,
+        `Tipo de obra: ${obra}`,
+        notas ? `Notas: ${notas}` : ''
+      ].filter(Boolean).join('\n');
+
+      const url = `https://wa.me/573228399493?text=${encodeURIComponent(msg)}`;
+      statusEl.textContent = 'Listo: se abrió WhatsApp con tu solicitud prellenada.';
+      window.open(url, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
