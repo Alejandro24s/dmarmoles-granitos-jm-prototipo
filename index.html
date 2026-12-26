@@ -315,4 +315,426 @@
       width: 58px; height: 58px; border-radius: 50%;
       background: var(--wa); color: #ffffff;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 12px 26px rgba(0, 0,
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+      text-decoration: none; z-index: 999;
+      transition: transform 0.15s ease;
+    }
+    .wa-float:hover { transform: translateY(-2px); }
+
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    Atención en <strong>Yumbo, Cali y Valle del Cauca</strong> · Piedra y carpintería con un solo responsable
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#inicio" class="brand">
+        <img
+          src="./assets/logo.png"
+          alt="Logo Cocinas integrales D' Mármoles y Granitos JM"
+          class="brand-logo"
+          onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';"
+        />
+        <span id="logoFallback" class="brand-fallback" style="display:none;">JM</span>
+        <span class="brand-text">
+          <strong>D' Mármoles y Granitos JM</strong>
+          <span>Cocinas integrales y carpintería</span>
+        </span>
+      </a>
+
+      <nav>
+        <a href="#catalogo">Catálogo y precios</a>
+        <a href="#alcance">Alcance</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#cotizar">Cotizar</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="inicio" class="hero" style="max-width:none; padding:0;">
+    <div class="hero-inner">
+      <div>
+        <h1>Mesones en mármol y piedra, cocinas integrales y carpintería a medida.</h1>
+        <p>
+          Fabricación e instalación con precisión para hogares y proyectos. Precios referenciales del mercado colombiano
+          orientados a cotización rápida por WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn btn-accent">Ver catálogo y precios</a>
+          <a href="#cotizar" class="btn btn-primary">Agendar visita técnica</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-metrics">
+          <div><strong>1</strong><span>Proveedor</span></div>
+          <div><strong>4</strong><span>Pasos claros</span></div>
+          <div><strong>COP</strong><span>Precios guía</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogo">
+    <div class="sec-head">
+      <div>
+        <h2>Catálogo y precios referenciales (COP)</h2>
+        <p>
+          Valores orientativos del mercado colombiano (por proyecto o metro lineal). Sujetos a medidas exactas,
+          tipo de piedra/granito, herrajes y visita técnica.
+        </p>
+      </div>
+      <div class="filters" id="filtrosCatalogo">
+        <button type="button" class="filter-btn activo" data-cat="todos">Todos</button>
+        <button type="button" class="filter-btn" data-cat="cocinas">Cocinas</button>
+        <button type="button" class="filter-btn" data-cat="piedra">Piedra</button>
+        <button type="button" class="filter-btn" data-cat="banos">Baños</button>
+        <button type="button" class="filter-btn" data-cat="carpinteria">Clósets y puertas</button>
+      </div>
+    </div>
+
+    <div class="grid-catalogo" id="catalogGrid">
+      <article class="tarjeta-cat" data-cat="cocinas" data-id="cocina-isla">
+        <img src="./assets/cocina-isla.jpg" alt="Cocina integral con isla y barra" onerror="this.style.display='none'">
+        <div class="cuerpo-cat">
+          <span class="etiqueta-cat">COCINAS</span>
+          <h3>Cocina integral con isla y barra</h3>
+          <div class="precio-cat">$6.800.000 – $14.500.000 COP</div>
+          <p>Carpintería modular + mesón en granito, cuarzo o piedra según metraje.</p>
+          <div class="acciones-cat">
+            <button type="button" class="btn btn-outline" onclick="openModal('cocina-isla')">Ver ficha</button>
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/573228399493?text=Hola%2C%20quiero%20cotizar%20Cocina%20integral%20con%20isla%20y%20barra%20(%246.800.000%20%E2%80%93%20%2414.500.000%20COP).">Cotizar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta-cat" data-cat="cocinas" data-id="cocina-vetas">
+        <img src="./assets/cocina-integral-vetas.jpg" alt="Cocina integral con torre y mesón veteado" onerror="this.style.display='none'">
+        <div class="cuerpo-cat">
+          <span class="etiqueta-cat">COCINAS</span>
+          <h3>Cocina integral con torre y mesón veteado</h3>
+          <div class="precio-cat">$5.400.000 – $11.800.000 COP</div>
+          <p>Gabinetes superiores e inferiores, espacio para torre y salpicadero.</p>
+          <div class="acciones-cat">
+            <button type="button" class="btn btn-outline" onclick="openModal('cocina-vetas')">Ver ficha</button>
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/573228399493?text=Hola%2C%20quiero%20cotizar%20Cocina%20integral%20con%20torre%20y%20mes%C3%B3n%20veteado.">Cotizar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta-cat" data-cat="piedra" data-id="meson-piedra">
+        <img src="./assets/cocina-isla.jpg" alt="Mesón en granito, mármol o piedra" onerror="this.style.display='none'">
+        <div class="cuerpo-cat">
+          <span class="etiqueta-cat">PIEDRA</span>
+          <h3>Mesón en granito / mármol / piedra</h3>
+          <div class="precio-cat">$420.000 – $950.000 / m lineal</div>
+          <p>Corte a medida, perforaciones, pulido y salpicadero básico.</p>
+          <div class="acciones-cat">
+            <button type="button" class="btn btn-outline" onclick="openModal('meson-piedra')">Ver ficha</button>
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/573228399493?text=Hola%2C%20quiero%20cotizar%20Mes%C3%B3n%20en%20granito%20o%20m%C3%A1rmol.">Cotizar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta-cat" data-cat="banos" data-id="bano-piedra">
+        <img src="./assets/bano-piedra.jpg" alt="Baño con mesón en piedra y mueble" onerror="this.style.display='none'">
+        <div class="cuerpo-cat">
+          <span class="etiqueta-cat">BAÑOS</span>
+          <h3>Baño con mesón en piedra y mueble</h3>
+          <div class="precio-cat">$1.650.000 – $3.800.000 COP</div>
+          <p>Cubierta en piedra/mármol con lavamanos empotrado y mueble inferior.</p>
+          <div class="acciones-cat">
+            <button type="button" class="btn btn-outline" onclick="openModal('bano-piedra')">Ver ficha</button>
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/573228399493?text=Hola%2C%20quiero%20cotizar%20Ba%C3%B1o%20con%20mes%C3%B3n%20en%20piedra.">Cotizar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta-cat" data-cat="carpinteria" data-id="closet-corredizo">
+        <img src="./assets/closet-corredizo-gris.jpg" alt="Clóset corredizo a medida" onerror="this.style.display='none'">
+        <div class="cuerpo-cat">
+          <span class="etiqueta-cat">CARPINTERÍA</span>
+          <h3>Clóset corredizo a medida</h3>
+          <div class="precio-cat">$2.400.000 – $5.600.000 COP</div>
+          <p>Puertas corredizas con rieles, distribución interior y cajonería.</p>
+          <div class="acciones-cat">
+            <button type="button" class="btn btn-outline" onclick="openModal('closet-corredizo')">Ver ficha</button>
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/573228399493?text=Hola%2C%20quiero%20cotizar%20Cl%C3%B3set%20corredizo%20a%20medida.">Cotizar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta-cat" data-cat="carpinteria" data-id="mueble-tv">
+        <img src="./assets/mueble-tv.jpg" alt="Centro de entretenimiento TV + LED" onerror="this.style.display='none'">
+        <div class="cuerpo-cat">
+          <span class="etiqueta-cat">CARPINTERÍA</span>
+          <h3>Centro de entretenimiento TV + LED</h3>
+          <div class="precio-cat">$1.800.000 – $3.900.000 COP</div>
+          <p>Panel decorativo, listones, cajonería y preparación para LED.</p>
+          <div class="acciones-cat">
+            <button type="button" class="btn btn-outline" onclick="openModal('mueble-tv')">Ver ficha</button>
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/573228399493?text=Hola%2C%20quiero%20cotizar%20Centro%20de%20entretenimiento%20TV.">Cotizar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta-cat" data-cat="carpinteria" data-id="puerta-madera">
+        <img src="./assets/puerta-madera.jpg" alt="Puerta corrediza o batiente a medida" onerror="this.style.display='none'">
+        <div class="cuerpo-cat">
+          <span class="etiqueta-cat">CARPINTERÍA</span>
+          <h3>Puerta corrediza / batiente a medida</h3>
+          <div class="precio-cat">$950.000 – $2.200.000 COP</div>
+          <p>Marco, hoja, herrajes estándar e instalación.</p>
+          <div class="acciones-cat">
+            <button type="button" class="btn btn-outline" onclick="openModal('puerta-madera')">Ver ficha</button>
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/573228399493?text=Hola%2C%20quiero%20cotizar%20Puerta%20a%20medida.">Cotizar</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="alcance">
+    <div class="sec-head">
+      <div>
+        <h2>Por qué contratar piedra y carpintería en un mismo taller</h2>
+        <p>Evita desfases entre cortes de mesón, perforaciones de lavaplatos/estufa y modulación de muebles.</p>
+      </div>
+    </div>
+    <div class="dual">
+      <div class="dual-box">
+        <h3>Superficies y piedra</h3>
+        <p>Mesones en granito, mármol y piedra para cocinas y baños, con salpicaderos, cantos y sellado perimetral.</p>
+      </div>
+      <div class="dual-box rojo">
+        <h3>Carpintería arquitectónica</h3>
+        <p>Cocinas integrales, clósets corredizos, puertas a medida y centros de entretenimiento con iluminación LED.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="sec-head"><div><h2>Proceso en 4 pasos</h2></div></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><strong>Visita y medidas</strong><p>Rectificación en obra y revisión de puntos hidráulicos/eléctricos.</p></div>
+      <div class="step"><div class="step-num">2</div><strong>Propuesta y cotización</strong><p>Alcance desglosado de piedra, herrajes y acabados.</p></div>
+      <div class="step"><div class="step-num">3</div><strong>Fabricación</strong><p>Corte de piedra y modulación en taller con control de calidad.</p></div>
+      <div class="step"><div class="step-num">4</div><strong>Instalación y entrega</strong><p>Montaje, sellado, ajustes finales y garantía por escrito.</p></div>
+    </div>
+  </section>
+
+  <section id="cotizar">
+    <div class="cotizador">
+      <div class="sec-head">
+        <div>
+          <h2>Cotización rápida por WhatsApp</h2>
+          <p>Completa los datos y se abrirá el mensaje prellenado hacia nuestro WhatsApp.</p>
+        </div>
+      </div>
+
+      <form id="quoteForm">
+        <div class="form-grid">
+          <div>
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" type="text" required placeholder="Ej. Alejandro Salazar" />
+          </div>
+          <div>
+            <label for="zona">Municipio / barrio</label>
+            <input id="zona" name="zona" type="text" required placeholder="Ej. Yumbo / Cali" />
+          </div>
+          <div>
+            <label for="proyecto">Proyecto o línea</label>
+            <select id="proyecto" name="proyecto"></select>
+          </div>
+          <div>
+            <label for="obra">Tipo de obra</label>
+            <select id="obra" name="obra">
+              <option value="Remodelación">Remodelación</option>
+              <option value="Obra nueva / apartamento">Obra nueva / apartamento</option>
+              <option value="Combo completo">Combo (piedra + carpintería)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <label for="notas">Medidas aproximadas o comentarios</label>
+          <textarea id="notas" name="notas" rows="3" placeholder="Ej. Cocina lineal de 2.40 m, mesón en granito o cuarzo..."></textarea>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="habeas" required />
+          <span>Autorizo el tratamiento de mis datos de contacto bajo política de Habeas Data para recibir la cotización.</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary">Enviar cotización por WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Cocinas integrales D' Mármoles y Granitos JM</strong> · Prototipo académico en GitHub Pages · Precios referenciales en COP.
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <img id="modalImg" src="" alt="" onerror="this.style.display='none'" />
+      <div class="modal-body">
+        <div class="modal-top">
+          <div>
+            <h3 id="modalTitle" style="margin:0;color:var(--azul);"></h3>
+            <div id="modalPrice" class="precio-cat" style="margin-top:4px;"></div>
+          </div>
+          <button type="button" class="modal-close" id="modalClose">Cerrar</button>
+        </div>
+        <p id="modalDesc" style="color:var(--muted);"></p>
+        <div class="acciones-cat">
+          <button type="button" class="btn btn-outline" id="modalSelect">Preseleccionar en formulario</button>
+          <a id="modalWa" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a
+    href="https://wa.me/573228399493?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20con%20D'%20M%C3%A1rmoles%20y%20Granitos%20JM."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="Chatear por WhatsApp"
+    title="Chatear por WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M19.11 17.2c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.72-1.35-1.6-1.51-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.55.57.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.29.23-.63.23-1.17.16-1.29-.07-.11-.25-.18-.52-.32zM16.03 3C8.85 3 3 8.77 3 15.86c0 2.26.6 4.47 1.73 6.42L3 29l6.91-1.79a13.1 13.1 0 0 0 6.12 1.55h.01c7.18 0 13.03-5.77 13.03-12.86 0-3.43-1.35-6.66-3.81-9.09A12.97 12.97 0 0 0 16.03 3zm0 23.58h-.01a10.87 10.87 0 0 1-5.54-1.51l-.4-.24-4.1 1.06 1.1-3.95-.26-.41a10.74 10.74 0 0 1-1.65-5.67c0-5.9 4.85-10.71 10.81-10.71 2.89 0 5.6 1.11 7.64 3.13a10.6 10.6 0 0 1 3.17 7.58c0 5.91-4.85 10.72-10.72 10.72z"
+      />
+    </svg>
+  </a>
+
+  <script>
+    (function () {
+      const WA_PHONE = "573228399493";
+      const FICHAS = {
+        "cocina-isla": {
+          title: "Cocina integral con isla y barra",
+          price: "$6.800.000 – $14.500.000 COP",
+          img: "./assets/cocina-isla.jpg",
+          desc: "Carpintería modular + mesón en granito, cuarzo o piedra según metraje y herrajes."
+        },
+        "cocina-vetas": {
+          title: "Cocina integral con torre y mesón veteado",
+          price: "$5.400.000 – $11.800.000 COP",
+          img: "./assets/cocina-integral-vetas.jpg",
+          desc: "Gabinetes superiores e inferiores, espacio para torre y salpicadero."
+        },
+        "meson-piedra": {
+          title: "Mesón en granito / mármol / piedra",
+          price: "$420.000 – $950.000 / m lineal",
+          img: "./assets/cocina-isla.jpg",
+          desc: "Corte a medida, perforaciones para lavaplatos/estufa, pulido y salpicadero básico."
+        },
+        "bano-piedra": {
+          title: "Baño con mesón en piedra y mueble",
+          price: "$1.650.000 – $3.800.000 COP",
+          img: "./assets/bano-piedra.jpg",
+          desc: "Cubierta en piedra/mármol con lavamanos empotrado y carpintería inferior."
+        },
+        "closet-corredizo": {
+          title: "Clóset corredizo a medida",
+          price: "$2.400.000 – $5.600.000 COP",
+          img: "./assets/closet-corredizo-gris.jpg",
+          desc: "Puertas corredizas con rieles, distribución interior, cajonería y maletero."
+        },
+        "mueble-tv": {
+          title: "Centro de entretenimiento TV + LED",
+          price: "$1.800.000 – $3.900.000 COP",
+          img: "./assets/mueble-tv.jpg",
+          desc: "Panel decorativo, listones, cajonería y preparación para iluminación LED."
+        },
+        "puerta-madera": {
+          title: "Puerta corrediza / batiente a medida",
+          price: "$950.000 – $2.200.000 COP",
+          img: "./assets/puerta-madera.jpg",
+          desc: "Marco, hoja, herrajes estándar e instalación en alcobas, baños o pasillos."
+        }
+      };
+
+      const selectProyecto = document.getElementById("proyecto");
+      if (selectProyecto) {
+        selectProyecto.innerHTML = Object.values(FICHAS).map(
+          item => `<option value="${item.title} (${item.price})">${item.title} — ${item.price}</option>`
+        ).join("");
+      }
+
+      const filtros = document.querySelectorAll("#filtrosCatalogo .filter-btn");
+      const tarjetas = document.querySelectorAll("#catalogGrid .tarjeta-cat");
+      filtros.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.cat;
+          filtros.forEach((b) => b.classList.toggle("activo", b === btn));
+          tarjetas.forEach((card) => {
+            card.style.display = (cat === "todos" || card.dataset.cat === cat) ? "flex" : "none";
+          });
+        });
+      });
+
+      const backdrop = document.getElementById("modalBackdrop");
+      const modalImg = document.getElementById("modalImg");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalPrice = document.getElementById("modalPrice");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalWa = document.getElementById("modalWa");
+      const modalSelect = document.getElementById("modalSelect");
+      let currentItem = null;
+
+      window.openModal = function (id) {
+        const item = FICHAS[id];
+        if (!item || !backdrop) return;
+        currentItem = item;
+        modalImg.style.display = "block";
+        modalImg.src = item.img;
+        modalImg.alt = item.title;
+        modalTitle.textContent = item.title;
+        modalPrice.textContent = item.price;
+        modalDesc.textContent = item.desc;
+        modalWa.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(`Hola, quiero cotizar: ${item.title} (${item.price}).`)}`;
+        backdrop.classList.add("open");
+        backdrop.setAttribute("aria-hidden", "false");
+      };
+
+      function closeModal() {
+        backdrop.classList.remove("open");
+        backdrop.setAttribute("aria-hidden", "true");
+      }
+
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(); });
+      modalSelect.addEventListener("click", () => {
+        if (!currentItem || !selectProyecto) return;
+        selectProyecto.value = `${currentItem.title} (${currentItem.price})`;
+        closeModal();
+        document.getElementById("cotizar").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("quoteForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(e.target);
+        const msg = [
+          "Hola, quiero cotizar con D' Mármoles y Granitos JM:",
+          `• Nombre: ${data.get("nombre")}`,
+          `• Zona: ${data.get("zona")}`,
+          `• Proyecto: ${data.get("proyecto")}`,
+          `• Tipo de obra: ${data.get("obra")}`,
+          data.get("notas") ? `• Notas: ${data.get("notas")}` : ""
+        ].filter(Boolean).join("\n");
+        window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+    })();
+  </script>
+</body>
+</html>
